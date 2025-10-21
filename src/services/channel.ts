@@ -17,17 +17,23 @@ export class ChannelService {
    */
   private initialize() {
     if (this.initialized) return;
-    
+
     const apiKey = process.env.YOUTUBE_API_KEY;
     if (!apiKey) {
       throw new Error('YOUTUBE_API_KEY environment variable is not set.');
     }
 
+    // Configure YouTube API client with proper headers
     this.youtube = google.youtube({
       version: 'v3',
-      auth: apiKey
+      auth: apiKey,
+      headers: {
+        'User-Agent': 'zubeid-youtube-mcp-server/1.0.0',
+        'Referer': process.env.YOUTUBE_API_REFERER || 'https://github.com/ZubeidHendricks/youtube-mcp-server',
+        'Origin': 'https://github.com'
+      }
     });
-    
+
     this.initialized = true;
   }
 
